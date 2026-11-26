@@ -23,6 +23,15 @@ Now support:
 - custom zsh theme
 - automatic load dev enviroment via tmux
 
+## tmux session 合并
+
+tmux 3.7+ 中按 `Ctrl-a :` 输入 `merge-to 4`，将当前 session 的所有窗口按原顺序
+追加到 session `$4` 的最后一个窗口之后，并跟随当前窗口切换过去。这里的 `4` 是
+`Ctrl-a s` 列表中 `[$4]` 的 session ID；左侧 `(0)`、`(1)` 是列表快捷键。
+
+窗口中的 pane 和进程会保留，原 session 在最后一个窗口移走后自动消失，连接它的
+客户端会切换到目标 session。目标不存在或是当前 session 时会报错，不支持 session group。
+
 ## macOS charging info
 
 Run `./bin/charging-info.py` to show battery status, battery power, charger
